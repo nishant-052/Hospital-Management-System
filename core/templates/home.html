@@ -1,0 +1,321 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare | Hospital Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+
+        <div class="dashboard-brand">
+            <div class="brand-icon">✚</div>
+            <div>
+                <h2>MediCare</h2>
+                <span>Hospital Management</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="dashboard-nav">
+            <a href="/" class="active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{% url 'doctor_list' %}">
+                <span>♙</span> Doctors
+            </a>
+
+            <a href="{% url 'patient_list' %}">
+                <span>♡</span> Patients
+            </a>
+
+            <a href="{% url 'appointment_list' %}">
+                <span>▣</span> Appointments
+            </a>
+
+            <a href="{% url 'disease_list' %}">
+                <span>✚</span> Disease Management
+            </a>
+
+            <a href="{% url 'staff_list' %}">
+                <span>♧</span> Staff Management
+            </a>
+
+            <a href="{% url 'reports' %}">
+                <span>▤</span> Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <div class="help-icon">?</div>
+                <h4>Need Assistance?</h4>
+                <p>Manage your hospital records from one place.</p>
+            </div>
+            <p class="sidebar-version">MediCare HMS · Version 1.0</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div>
+                <p class="topbar-small">HOSPITAL MANAGEMENT SYSTEM</p>
+                <h1>Dashboard Overview</h1>
+            </div>
+
+            <div class="dashboard-user-area">
+
+                <div class="dashboard-user">
+                    <div class="user-avatar">
+                        {% if user.is_authenticated %}
+                            {{ user.username|first|upper }}
+                        {% else %}
+                            G
+                        {% endif %}
+                    </div>
+
+                    <div class="user-info">
+                        {% if user.is_authenticated %}
+                            <strong>{{ user.username }}</strong>
+                            <span>Administrator</span>
+                        {% else %}
+                            <strong>Guest User</strong>
+                            <span>Not logged in</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'logout' %}" class="dashboard-logout">
+                        Logout ↗️
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="dashboard-logout">
+                        Login
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </header>
+
+
+        <!-- MESSAGES -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="dashboard-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+
+        <!-- WELCOME BANNER -->
+        <section class="dashboard-welcome">
+
+            <div class="welcome-content">
+                <span class="welcome-label">HOSPITAL ADMIN PANEL</span>
+
+                <h2>Welcome to MediCare</h2>
+
+                <p>
+                    Manage doctors, patients, appointments and hospital
+                    operations efficiently from your dashboard.
+                </p>
+
+                <a href="{% url 'appointment_list' %}" class="welcome-btn">
+                    View Appointments →
+                </a>
+            </div>
+
+            <div class="welcome-decoration">
+                <div class="welcome-circle circle-one"></div>
+                <div class="welcome-circle circle-two"></div>
+                <div class="welcome-medical-icon">✚</div>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Hospital Statistics</h2>
+                    <p>Overview of your hospital records</p>
+                </div>
+                <span class="live-indicator">● Database Overview</span>
+            </div>
+
+            <div class="dashboard-stats">
+
+                <div class="stat-card stat-doctors">
+                    <div class="stat-top">
+                        <span>Total Doctors</span>
+                        <div class="stat-icon">♙</div>
+                    </div>
+                    <h2>{{ total_doctors }}</h2>
+                    <p>Registered doctors</p>
+                    <a href="{% url 'doctor_list' %}">View Doctors →</a>
+                </div>
+
+                <div class="stat-card stat-patients">
+                    <div class="stat-top">
+                        <span>Total Patients</span>
+                        <div class="stat-icon">♡</div>
+                    </div>
+                    <h2>{{ total_patients }}</h2>
+                    <p>Registered patients</p>
+                    <a href="{% url 'patient_list' %}">View Patients →</a>
+                </div>
+
+                <div class="stat-card stat-appointments">
+                    <div class="stat-top">
+                        <span>Appointments</span>
+                        <div class="stat-icon">▣</div>
+                    </div>
+                    <h2>{{ total_appointments }}</h2>
+                    <p>Total appointments</p>
+                    <a href="{% url 'appointment_list' %}">View Appointments →</a>
+                </div>
+
+                <div class="stat-card stat-staff">
+                    <div class="stat-top">
+                        <span>Total Staff</span>
+                        <div class="stat-icon">♧</div>
+                    </div>
+                    <h2>{{ total_staff }}</h2>
+                    <p>Hospital employees</p>
+                    <a href="{% url 'staff_list' %}">View Staff →</a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Actions</h2>
+                    <p>Frequently used hospital operations</p>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+
+                <a href="{% url 'add_doctor' %}" class="quick-action">
+                    <div class="quick-icon quick-blue">♙</div>
+                    <div>
+                        <h3>Add Doctor</h3>
+                        <p>Register a new doctor</p>
+                    </div>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+                <a href="{% url 'add_patient' %}" class="quick-action">
+                    <div class="quick-icon quick-purple">♡</div>
+                    <div>
+                        <h3>Add Patient</h3>
+                        <p>Register a new patient</p>
+                    </div>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+                <a href="{% url 'add_appointment' %}" class="quick-action">
+                    <div class="quick-icon quick-orange">▣</div>
+                    <div>
+                        <h3>Book Appointment</h3>
+                        <p>Schedule an appointment</p>
+                    </div>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+                <a href="{% url 'add_staff' %}" class="quick-action">
+                    <div class="quick-icon quick-green">♧</div>
+                    <div>
+                        <h3>Add Staff</h3>
+                        <p>Register hospital staff</p>
+                    </div>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM INFORMATION -->
+        <section class="dashboard-bottom">
+
+            <div class="bottom-card">
+                <div class="bottom-card-icon">✚</div>
+                <div>
+                    <h3>Hospital Management</h3>
+                    <p>
+                        A centralized platform to manage hospital records,
+                        staff and daily operations.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bottom-card bottom-report">
+                <div class="bottom-card-icon">▤</div>
+                <div>
+                    <h3>Reports & Records</h3>
+                    <p>
+                        Access hospital reports and review available records.
+                    </p>
+                    <a href="{% url 'reports' %}">Open Reports →</a>
+                </div>
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            © 2026 MediCare Hospital Management System. All rights reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+    setTimeout(function() {
+        const messages = document.querySelectorAll('.dashboard-message');
+
+        messages.forEach(function(message) {
+            message.style.transition = 'opacity 0.5s';
+            message.style.opacity = '0';
+
+            setTimeout(function() {
+                message.remove();
+            }, 500);
+        });
+
+    }, 3000);
+</script>
+
+</body>
+</html>

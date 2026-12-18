@@ -1,0 +1,552 @@
+/* ===== STAFF MANAGEMENT ===== */
+
+.staff-page {
+    margin: 0;
+    padding: 35px;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e8eff6, #dce8ef, #edf3f7);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #243447;
+}
+
+.staff-container {
+    max-width: 1450px;
+    margin: auto;
+}
+
+.staff-header {
+    background: linear-gradient(120deg, #142b42, #1d4557, #087e83);
+    padding: 35px;
+    border-radius: 18px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 10px 30px rgba(20, 43, 66, 0.18);
+}
+
+.staff-tag {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #9ce9dc;
+    font-weight: 700;
+}
+
+.staff-header h1 {
+    font-size: 32px;
+    margin: 12px 0 8px;
+}
+
+.staff-header p {
+    color: #d0e4e9;
+    margin: 0;
+    font-size: 14px;
+}
+
+.staff-add-btn {
+    background: #18b6a4;
+    color: white;
+    padding: 13px 22px;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.staff-add-btn:hover {
+    background: #0d9688;
+    transform: translateY(-2px);
+}
+
+.staff-summary {
+    margin: 25px 0;
+    background: white;
+    padding: 22px 28px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 320px;
+    box-shadow: 0 5px 20px rgba(31, 55, 75, 0.07);
+}
+
+.staff-summary span {
+    color: #718096;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.staff-summary h2 {
+    margin: 8px 0 0;
+    font-size: 30px;
+    color: #087e83;
+}
+
+.staff-summary-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    background: #d9f5ef;
+    color: #087e83;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.staff-table-card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 8px 28px rgba(31, 55, 75, 0.08);
+}
+
+.staff-table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.staff-table-heading h2 {
+    margin: 0 0 7px;
+    font-size: 21px;
+    color: #19354a;
+}
+
+.staff-table-heading p {
+    margin: 0;
+    font-size: 13px;
+    color: #81909e;
+}
+
+.staff-back-btn {
+    text-decoration: none;
+    color: #087e83;
+    border: 1px solid #b8dedb;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.staff-back-btn:hover {
+    background: #e9f8f5;
+}
+
+.staff-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.staff-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+}
+
+.staff-table thead {
+    background: #edf5f7;
+}
+
+.staff-table th {
+    color: #315365;
+    font-size: 12px;
+    text-align: left;
+    padding: 16px 13px;
+    white-space: nowrap;
+}
+
+.staff-table td {
+    padding: 16px 13px;
+    border-bottom: 1px solid #edf0f3;
+    color: #526575;
+    font-size: 13px;
+}
+
+.staff-table tbody tr:hover {
+    background: #f5fbfa;
+}
+
+.staff-table .staff-name {
+    font-weight: 700;
+    color: #19354a;
+}
+
+.staff-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.staff-edit-btn,
+.staff-delete-btn {
+    padding: 7px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.staff-edit-btn {
+    background: #e1f2fa;
+    color: #16749b;
+}
+
+.staff-edit-btn:hover {
+    background: #c7e8f5;
+}
+
+.staff-delete-btn {
+    background: #fde9e9;
+    color: #c33c48;
+}
+
+.staff-delete-btn:hover {
+    background: #fbd3d3;
+}
+
+.staff-empty {
+    text-align: center;
+    padding: 45px 15px !important;
+}
+
+.staff-empty h3 {
+    color: #19354a;
+    margin-bottom: 8px;
+}
+
+.staff-empty p {
+    color: #81909e;
+}
+
+.staff-message {
+    background: #dff5ed;
+    color: #16734f;
+    padding: 13px 18px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+@media (max-width: 700px) {
+    .staff-page {
+        padding: 15px;
+    }
+
+    .staff-header {
+        padding: 23px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .staff-header h1 {
+        font-size: 25px;
+    }
+
+    .staff-table-card {
+        padding: 17px;
+    }
+
+    .staff-table-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ===== ADD STAFF FORM ===== */
+
+.staff-form-container {
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+.staff-form-header {
+    background: linear-gradient(120deg, #142b42, #1d4557, #087e83);
+    padding: 30px;
+    border-radius: 16px;
+    color: white;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 25px rgba(20, 43, 66, 0.15);
+}
+
+.staff-form-header h1 {
+    font-size: 29px;
+    margin: 12px 0 8px;
+}
+
+.staff-form-header p {
+    color: #d0e4e9;
+    margin: 0;
+    font-size: 14px;
+}
+
+.staff-form-card {
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(31, 55, 75, 0.08);
+}
+
+.staff-form-title {
+    border-bottom: 1px solid #e9eff2;
+    padding-bottom: 18px;
+    margin-bottom: 25px;
+}
+
+.staff-form-title h2 {
+    color: #19354a;
+    margin: 0 0 7px;
+    font-size: 21px;
+}
+
+.staff-form-title p {
+    color: #81909e;
+    margin: 0;
+    font-size: 13px;
+}
+
+.staff-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.staff-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.staff-field label {
+    color: #315365;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.staff-field input,
+.staff-field select,
+.staff-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #d9e3e9;
+    border-radius: 8px;
+    outline: none;
+    background: #f9fbfc;
+    color: #243447;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.staff-field input:focus,
+.staff-field select:focus,
+.staff-field textarea:focus {
+    border-color: #0b9991;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(11, 153, 145, 0.10);
+}
+
+.staff-form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #e9eff2;
+}
+
+.staff-cancel-btn,
+.staff-submit-btn {
+    padding: 12px 23px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+}
+
+.staff-cancel-btn {
+    background: #edf1f4;
+    color: #526575;
+}
+
+.staff-submit-btn {
+    background: #087e83;
+    color: white;
+}
+
+.staff-submit-btn:hover {
+    background: #065f65;
+}
+
+.staff-form-errors {
+    color: #bd3543;
+    background: #fff0f0;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .staff-form-container {
+        margin: 15px auto;
+    }
+
+    .staff-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-form-card {
+        padding: 20px;
+    }
+
+    .staff-form-buttons {
+        flex-direction: column-reverse;
+    }
+
+    .staff-cancel-btn,
+    .staff-submit-btn {
+        text-align: center;
+    }
+}
+
+/* DELETE STAFF - LIGHT RED THEME */
+
+.staff-page:has(.staff-delete-container) {
+    background: linear-gradient(135deg, #fce8e8, #f8dada, #fbeeee) !important;
+    min-height: 100vh;
+}
+
+.staff-delete-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+    box-sizing: border-box;
+}
+
+.staff-delete-card {
+    width: 100%;
+    max-width: 550px;
+    background: #ffffff !important;
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid #f0caca;
+    box-shadow: 0 10px 30px rgba(130, 40, 40, 0.12);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.staff-delete-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #fde2e2;
+    color: #bd3030;
+    font-size: 32px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.staff-delete-tag {
+    color: #b04444;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.staff-delete-card h1 {
+    color: #763333;
+    font-size: 27px;
+    margin: 15px 0;
+}
+
+.staff-delete-card > p {
+    color: #765d5d;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.staff-delete-details {
+    background: #fff5f5;
+    border: 1px solid #f3dada;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: left;
+    margin-bottom: 28px;
+}
+
+.staff-delete-details span {
+    display: block;
+    color: #9b6464;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.staff-delete-details h3 {
+    color: #493838;
+    font-size: 16px;
+    margin: 0 0 17px;
+}
+
+.staff-delete-details h3:last-child {
+    margin-bottom: 0;
+}
+
+.staff-delete-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.staff-cancel-btn,
+.staff-confirm-delete {
+    padding: 13px 22px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.staff-cancel-btn {
+    background: #f1eeee;
+    color: #514747;
+    border: 1px solid #ded5d5;
+}
+
+.staff-confirm-delete {
+    background: #bd3c3c;
+    color: white;
+    border: none;
+}
+
+.staff-confirm-delete:hover {
+    background: #982b2b;
+}
+
+.staff-cancel-btn:hover {
+    background: #e5dddd;
+}
+
+@media(max-width: 550px) {
+    .staff-delete-card {
+        padding: 25px 18px;
+    }
+
+    .staff-delete-buttons {
+        flex-direction: column;
+    }
+}

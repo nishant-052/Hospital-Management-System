@@ -1,0 +1,49 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Disease</title>
+    <link rel="stylesheet" href="{% static 'css/disease.css' %}">
+</head>
+<body class="edit-disease-page">
+
+    <div class="edit-disease-container">
+
+        <div class="edit-disease-card">
+
+            <div class="edit-disease-heading">
+                <h1>Edit Disease</h1>
+                <p>Update disease information</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="edit-disease-errors">
+                        {{ form.errors }}
+                    </div>
+                {% endif %}
+
+                <div class="edit-disease-form">
+                    {{ form.as_p }}
+                </div>
+
+                <div class="edit-disease-actions">
+                    <button type="submit" class="edit-disease-submit">
+                        Update Disease
+                    </button>
+
+                    <a href="{% url 'disease_list' %}" class="edit-disease-cancel">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

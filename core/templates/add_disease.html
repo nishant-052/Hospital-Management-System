@@ -1,0 +1,49 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Disease</title>
+    <link rel="stylesheet" href="{% static 'css/disease.css' %}">
+</head>
+<body class="add-disease-page">
+
+    <div class="add-disease-container">
+
+        <div class="add-disease-card">
+
+            <div class="add-disease-heading">
+                <h1>Add New Disease</h1>
+                <p>Enter disease information below</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="add-disease-errors">
+                        {{ form.errors }}
+                    </div>
+                {% endif %}
+
+                <div class="add-disease-form">
+                    {{ form.as_p }}
+                </div>
+
+                <div class="add-disease-actions">
+                    <button type="submit" class="add-disease-submit">
+                        Save Disease
+                    </button>
+
+                    <a href="{% url 'disease_list' %}" class="add-disease-cancel">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

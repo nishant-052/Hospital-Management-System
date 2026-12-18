@@ -1,0 +1,218 @@
+/* Reports Full Background Design */
+
+body.reports-page {
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(
+        135deg,
+        #0f172a 0%,
+        #1e3a8a 45%,
+        #4338ca 100%
+    ) !important;
+    background-attachment: fixed;
+}
+
+.reports-page .reports-container {
+    background: transparent !important;
+    padding-top: 45px;
+    padding-bottom: 50px;
+}
+
+.reports-page .reports-header h1 {
+    color: #ffffff;
+    font-size: 32px;
+}
+
+.reports-page .reports-header p {
+    color: #dbeafe;
+}
+
+.reports-page .report-card {
+    background: #ffffff;
+    border: none;
+    border-top: 5px solid #38bdf8;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+}
+
+.reports-page .reports-table-section {
+    background: #ffffff;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+}
+
+/* ==============================
+   PROFESSIONAL HOSPITAL REPORTS
+================================ */
+
+.reports-container {
+    width: 92%;
+    max-width: 1250px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #f8fafc;
+    border-radius: 16px;
+}
+
+.reports-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.reports-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #172554;
+    margin: 0 0 8px;
+}
+
+.reports-header p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.report-back-btn {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #2563eb;
+    color: white !important;
+    text-decoration: none !important;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.report-back-btn:hover {
+    background: #1e40af;
+    transform: translateY(-2px);
+}
+
+/* Statistics Cards */
+
+.reports-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 35px;
+}
+
+.report-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #2563eb;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.06);
+    transition: 0.3s;
+}
+
+.report-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.10);
+}
+
+.report-card h3 {
+    color: #64748b;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 18px;
+}
+
+.report-card h2 {
+    color: #172554;
+    font-size: 34px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Appointments Table */
+
+.reports-table-section {
+    background: #ffffff;
+    padding: 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.06);
+    overflow-x: auto;
+}
+
+.reports-table-section h2 {
+    color: #172554;
+    font-size: 21px;
+    margin: 0 0 24px;
+    font-weight: 700;
+}
+
+.reports-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.reports-table thead {
+    background: #eff6ff;
+}
+
+.reports-table th {
+    padding: 16px;
+    color: #1e40af;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-bottom: 2px solid #dbeafe;
+}
+
+.reports-table td {
+    padding: 16px;
+    color: #475569;
+    font-size: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.reports-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.reports-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+    .reports-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .reports-container {
+        width: 95%;
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    .reports-header h1 {
+        font-size: 24px;
+    }
+
+    .reports-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .report-card {
+        padding: 20px;
+    }
+
+    .reports-table-section {
+        padding: 18px;
+    }
+}

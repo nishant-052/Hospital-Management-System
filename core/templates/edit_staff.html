@@ -1,0 +1,82 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Staff</title>
+    <link rel="stylesheet" href="{% static 'css/staff.css' %}">
+</head>
+<body class="staff-page">
+
+<div class="staff-form-container">
+
+    <div class="staff-form-header">
+        <span class="staff-tag">HOSPITAL MANAGEMENT SYSTEM</span>
+        <h1>Edit Staff Details</h1>
+        <p>Update hospital employee information.</p>
+    </div>
+
+    <div class="staff-form-card">
+
+        <div class="staff-form-title">
+            <h2>Update Staff Information</h2>
+            <p>Editing record of {{ staff.name }}</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="staff-form-grid">
+
+                <div class="staff-field">
+                    <label>Full Name</label>
+                    {{ form.name }}
+                </div>
+
+                <div class="staff-field">
+                    <label>Designation</label>
+                    {{ form.designation }}
+                </div>
+
+                <div class="staff-field">
+                    <label>Phone Number</label>
+                    {{ form.phone }}
+                </div>
+
+                <div class="staff-field">
+                    <label>Email Address</label>
+                    {{ form.email }}
+                </div>
+
+                <div class="staff-field">
+                    <label>Monthly Salary (₹)</label>
+                    {{ form.salary }}
+                </div>
+
+            </div>
+
+            {% if form.errors %}
+                <div class="staff-form-errors">
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+
+            <div class="staff-form-buttons">
+                <a href="{% url 'staff_list' %}" class="staff-cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="staff-submit-btn">
+                    Update Staff
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

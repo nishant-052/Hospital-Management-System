@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Appointment</title>
+    <link rel="stylesheet" href="{% static 'css/appointment.css' %}?v=2">
+</head>
+<body>
+
+<div class="appointment-page">
+
+    <div class="appointment-header">
+        <div class="medical-icon">✚</div>
+        <div>
+            <h2>Edit Appointment</h2>
+            <p>Keep your appointment details up to date</p>
+        </div>
+    </div>
+
+    <div class="appointment-form-card">
+
+        <div class="form-title">
+            <span>▣</span>
+            Appointment Information
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="appointment-fields">
+                {{ form.as_p }}
+            </div>
+
+            <div class="appointment-actions">
+                <button type="submit" class="appointment-save">
+                    ✓ Update Appointment
+                </button>
+
+                <a href="{% url 'appointment_list' %}"
+                   class="appointment-cancel">
+                    ← Cancel
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

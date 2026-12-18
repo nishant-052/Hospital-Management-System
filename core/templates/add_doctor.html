@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Doctor | Hospital Management System</title>
+    <link rel="stylesheet" href="{% static 'css/doctor.css' %}">
+</head>
+
+<body class="add-doctor-page">
+
+<div class="add-doctor-container">
+
+    <div class="add-doctor-header">
+        <h1>Add New Doctor</h1>
+        <p>Register a new doctor in the hospital management system.</p>
+    </div>
+
+    <div class="add-doctor-card">
+
+        <div class="add-doctor-card-heading">
+            <h2>Doctor Information</h2>
+            <p>Enter the doctor's details below.</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="add-doctor-form-grid">
+
+                <div class="add-doctor-field">
+                    <label>Doctor Name</label>
+                    {{ form.name }}
+                </div>
+
+                <div class="add-doctor-field">
+                    <label>Specialization</label>
+                    {{ form.specialization }}
+                </div>
+
+                <div class="add-doctor-field">
+                    <label>Email Address</label>
+                    {{ form.email }}
+                </div>
+
+                <div class="add-doctor-field">
+                    <label>Phone Number</label>
+                    {{ form.phone }}
+                </div>
+
+                <div class="add-doctor-field">
+                    <label>Experience (Years)</label>
+                    {{ form.experience }}
+                </div>
+
+                <div class="add-doctor-field">
+                    <label>Qualification</label>
+                    {{ form.qualification }}
+                </div>
+
+            </div>
+
+            {% if form.errors %}
+                <div class="add-doctor-errors">
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+
+            <div class="add-doctor-actions">
+                <button type="submit" class="add-doctor-save-btn">
+                    + Add Doctor
+                </button>
+
+                <a href="{% url 'doctor_list' %}"
+                   class="add-doctor-cancel-btn">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

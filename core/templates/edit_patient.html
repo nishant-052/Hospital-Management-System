@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Patient | Hospital Management System</title>
+    <link rel="stylesheet" href="{% static 'css/patient.css' %}">
+</head>
+
+<body class="edit-patient-page">
+
+<div class="edit-patient-container">
+
+    <div class="edit-patient-header">
+        <div>
+            <h1>Edit Patient Details</h1>
+            <p>Update patient information in the hospital</p>
+        </div>
+
+        <a href="{% url 'patient_list' %}" class="edit-patient-back">
+            Back to Patients
+        </a>
+    </div>
+
+    <div class="edit-patient-card">
+
+        <div class="edit-patient-heading">
+            <h2>Patient Information</h2>
+            <p>Update the details below.</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="edit-patient-form">
+                {{ form.as_p }}
+            </div>
+
+            {% if form.errors %}
+            <div class="edit-patient-errors">
+                {{ form.errors }}
+            </div>
+            {% endif %}
+
+            <div class="edit-patient-actions">
+                <button type="submit" class="patient-update-btn">
+                    Update Patient
+                </button>
+
+                <a href="{% url 'patient_list' %}"
+                   class="edit-patient-cancel">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

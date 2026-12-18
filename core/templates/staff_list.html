@@ -1,0 +1,105 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Management</title>
+    <link rel="stylesheet" href="{% static 'css/staff.css' %}">
+</head>
+<body class="staff-page">
+
+    <div class="staff-container">
+
+        <header class="staff-header">
+            <div>
+                <span class="staff-tag">HOSPITAL MANAGEMENT SYSTEM</span>
+                <h1>Staff Management</h1>
+                <p>Manage hospital employees and staff records.</p>
+            </div>
+
+            <a href="{% url 'add_staff' %}" class="staff-add-btn">
+                + Add New Staff
+            </a>
+        </header>
+
+        <div class="staff-summary">
+            <div>
+                <span>Total Staff Members</span>
+                <h2>{{ staff_members|length }}</h2>
+            </div>
+            <div class="staff-summary-icon">S</div>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="staff-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <section class="staff-table-card">
+
+            <div class="staff-table-heading">
+                <div>
+                    <h2>Staff Directory</h2>
+                    <p>Complete list of hospital employees</p>
+                </div>
+                <a href="{% url 'home' %}" class="staff-back-btn">
+                    Back to Dashboard
+                </a>
+            </div>
+
+            <div class="staff-table-wrapper">
+                <table class="staff-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Staff Name</th>
+                            <th>Designation</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Salary</th>
+                            <th>Joining Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for staff in staff_members %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td class="staff-name">{{ staff.name }}</td>
+                            <td>{{ staff.designation }}</td>
+                            <td>{{ staff.phone }}</td>
+                            <td>{{ staff.email }}</td>
+                            <td>₹{{ staff.salary }}</td>
+                            <td>{{ staff.joining_date|date:"d M Y" }}</td>
+                            <td>
+                                <div class="staff-actions">
+                                    <a href="{% url 'edit_staff' staff.id %}"
+                                       class="staff-edit-btn">Edit</a>
+
+                                    <a href="{% url 'delete_staff' staff.id %}"
+                                       class="staff-delete-btn">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="8" class="staff-empty">
+                                <h3>No Staff Records Found</h3>
+                                <p>Click Add New Staff to register your first employee.</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+</html>

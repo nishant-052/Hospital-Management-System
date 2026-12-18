@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reports - Hospital Management System</title>
+    <link rel="stylesheet" href="{% static 'css/reports.css' %}">
+</head>
+<body class="reports-page">
+
+<div class="reports-container">
+    <div class="reports-header">
+        <h1>Hospital Reports</h1>
+        <p>Hospital management system overview</p>
+        <a href="/" class="report-back-btn">Back to Dashboard</a>
+    </div>
+
+    <div class="reports-cards">
+        <div class="report-card">
+            <h3>Total Doctors</h3>
+            <h2>{{ total_doctors }}</h2>
+        </div>
+
+        <div class="report-card">
+            <h3>Total Patients</h3>
+            <h2>{{ total_patients }}</h2>
+        </div>
+
+        <div class="report-card">
+            <h3>Total Appointments</h3>
+            <h2>{{ total_appointments }}</h2>
+        </div>
+
+        <div class="report-card">
+            <h3>Total Diseases</h3>
+            <h2>{{ total_diseases }}</h2>
+        </div>
+    </div>
+
+    <div class="reports-table-section">
+        <h2>Recent Appointments</h2>
+
+        <table class="reports-table">
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>{{ appointment.patient.name }}</td>
+                    <td>{{ appointment.doctor.name }}</td>
+                    <td>{{ appointment.appointment_date }}</td>
+                    <td>{{ appointment.appointment_time }}</td>
+                    <td>{{ appointment.status }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">No appointments available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

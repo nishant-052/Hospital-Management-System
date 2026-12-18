@@ -1,0 +1,69 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disease List</title>
+    <link rel="stylesheet" href="{% static 'css/disease.css' %}">
+</head>
+<body class="disease-list-page">
+
+    <div class="disease-container">
+
+        <div class="disease-header">
+            <div>
+                <h1>Disease Management</h1>
+                <p>Manage hospital disease records</p>
+            </div>
+
+            <a href="{% url 'add_disease' %}" class="disease-add-btn">
+                + Add Disease
+            </a>
+        </div>
+
+        <div class="disease-table-card">
+            <h2>All Diseases</h2>
+
+            <div class="disease-table-wrapper">
+                <table class="disease-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Disease Name</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for disease in diseases %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ disease.name }}</td>
+                            <td>{{ disease.description }}</td>
+                            <td>
+                                <a href="{% url 'edit_disease' disease.id %}" class="disease-edit-btn">Edit</a>
+
+                                <a href="{% url 'delete_disease' disease.id %}" class="disease-delete-btn">Delete</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="disease-empty">
+                                No diseases found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <a href="{% url 'home' %}" class="disease-back-btn">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

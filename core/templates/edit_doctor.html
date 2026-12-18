@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Doctor | Hospital Management System</title>
+    <link rel="stylesheet" href="{% static 'css/doctor.css' %}">
+</head>
+
+<body class="edit-doctor-page">
+
+<div class="edit-doctor-container">
+
+    <div class="edit-doctor-header">
+        <h1>Edit Doctor Details</h1>
+        <p>Update hospital doctor information</p>
+    </div>
+
+    <div class="edit-doctor-card">
+
+        <h2>Doctor Information</h2>
+        <p class="edit-form-subtitle">Please update the details below.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="edit-doctor-form-grid">
+
+                <div class="edit-form-group">
+                    <label>Doctor Name</label>
+                    {{ form.name }}
+                </div>
+
+                <div class="edit-form-group">
+                    <label>Specialization</label>
+                    {{ form.specialization }}
+                </div>
+
+                <div class="edit-form-group">
+                    <label>Email Address</label>
+                    {{ form.email }}
+                </div>
+
+                <div class="edit-form-group">
+                    <label>Phone Number</label>
+                    {{ form.phone }}
+                </div>
+
+                <div class="edit-form-group">
+                    <label>Experience (Years)</label>
+                    {{ form.experience }}
+                </div>
+
+                <div class="edit-form-group">
+                    <label>Qualification</label>
+                    {{ form.qualification }}
+                </div>
+
+            </div>
+
+            <div class="edit-doctor-actions">
+                <button type="submit" class="edit-save-btn">
+                    Update Doctor
+                </button>
+
+                <a href="{% url 'doctor_list' %}" class="edit-cancel-btn">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

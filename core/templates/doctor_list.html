@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor List | Hospital Management System</title>
+    <link rel="stylesheet" href="{% static 'css/doctor.css' %}">
+</head>
+
+<body class="doctor-list-page">
+
+<div class="doctor-page-container">
+
+    <div class="doctor-page-header">
+        <div>
+            <h1>Doctor Management</h1>
+            <p>Manage and view all hospital doctors</p>
+        </div>
+
+        <div class="doctor-header-buttons">
+            <a href="{% url 'home' %}" class="doctor-back-btn">Dashboard</a>
+            <a href="{% url 'add_doctor' %}" class="doctor-add-btn">+ Add Doctor</a>
+        </div>
+    </div>
+
+    <div class="doctor-table-card">
+
+        <div class="doctor-table-heading">
+            <h2>Our Doctors</h2>
+            <span>Doctor Records</span>
+        </div>
+
+        <div class="doctor-table-wrapper">
+            <table class="professional-doctor-table">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Doctor Name</th>
+                        <th>Specialization</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Experience</th>
+                        <th>Qualification</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for doctor in doctors %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td class="doctor-name">{{ doctor.name }}</td>
+                        <td>{{ doctor.specialization }}</td>
+                        <td>{{ doctor.email }}</td>
+                        <td>{{ doctor.phone }}</td>
+                        <td>{{ doctor.experience }} Years</td>
+                        <td>{{ doctor.qualification }}</td>
+
+                        <td>
+                            <div class="doctor-action-buttons">
+                                <a href="{% url 'edit_doctor' doctor.id %}"
+                                   class="doctor-edit-btn">Edit</a>
+
+                                <a href="{% url 'delete_doctor' doctor.id %}"
+                                   class="doctor-delete-btn">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="doctor-empty">
+                            No doctors found. Please add a doctor.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

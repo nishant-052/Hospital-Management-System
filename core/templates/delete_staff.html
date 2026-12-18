@@ -1,0 +1,58 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Staff</title>
+    <link rel="stylesheet" href="{% static 'css/staff.css' %}?v=2">
+</head>
+<body class="staff-page">
+
+<div class="staff-delete-container">
+
+    <div class="staff-delete-card">
+
+        <div class="staff-delete-icon">!</div>
+
+        <span class="staff-delete-tag">STAFF MANAGEMENT</span>
+
+        <h1>Delete Staff Member?</h1>
+
+        <p>
+            Are you sure you want to delete this staff record?
+            This action cannot be undone.
+        </p>
+
+        <div class="staff-delete-details">
+            <span>Staff Name</span>
+            <h3>{{ staff.name }}</h3>
+
+            <span>Designation</span>
+            <h3>{{ staff.designation }}</h3>
+
+            <span>Phone Number</span>
+            <h3>{{ staff.phone }}</h3>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="staff-delete-buttons">
+                <a href="{% url 'staff_list' %}" class="staff-cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="staff-confirm-delete">
+                    Yes, Delete Staff
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

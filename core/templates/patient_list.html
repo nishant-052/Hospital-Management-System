@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient List | Hospital Management System</title>
+    <link rel="stylesheet" href="{% static 'css/patient.css' %}">
+</head>
+
+<body class="patient-list-page">
+
+<div class="patient-page-container">
+
+    <div class="patient-page-header">
+        <div>
+            <h1>Patient Management</h1>
+            <p>Manage and view all hospital patients</p>
+        </div>
+
+        <div class="patient-header-buttons">
+            <a href="{% url 'home' %}" class="patient-back-btn">Dashboard</a>
+            <a href="{% url 'add_patient' %}" class="patient-add-btn">+ Add Patient</a>
+        </div>
+    </div>
+
+    <div class="patient-table-card">
+
+        <div class="patient-table-heading">
+            <h2>Our Patients</h2>
+            <span>Patient Records</span>
+        </div>
+
+        <div class="patient-table-wrapper">
+            <table class="professional-patient-table">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Patient Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Phone</th>
+                        <th>Disease</th>
+                        <th>Admission Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for patient in patients %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td class="patient-name">{{ patient.name }}</td>
+                        <td>{{ patient.age }}</td>
+                        <td>{{ patient.gender }}</td>
+                        <td>{{ patient.phone }}</td>
+                        <td>{{ patient.disease }}</td>
+                        <td>{{ patient.admission_date }}</td>
+
+                        <td>
+                            <div class="patient-action-buttons">
+                                <a href="{% url 'edit_patient' patient.id %}"
+                                   class="patient-edit-btn">Edit</a>
+
+                                <a href="{% url 'delete_patient' patient.id %}"
+                                   class="patient-delete-btn">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="patient-empty">
+                            No patients found. Please add a patient.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

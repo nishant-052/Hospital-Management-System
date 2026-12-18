@@ -1,0 +1,49 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Appointment</title>
+    <link rel="stylesheet" href="{% static 'css/appointment.css' %}">
+</head>
+<body class="add-appointment-page">
+
+    <div class="add-appointment-container">
+
+        <div class="add-appointment-card">
+
+            <div class="add-appointment-heading">
+                <h1>Book Appointment</h1>
+                <p>Enter the details to schedule a new appointment</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="add-appointment-errors">
+                        {{ form.errors }}
+                    </div>
+                {% endif %}
+
+                <div class="add-appointment-form">
+                    {{ form.as_p }}
+                </div>
+
+                <div class="add-appointment-actions">
+                    <button type="submit" class="add-appointment-submit">
+                        Save Appointment
+                    </button>
+
+                    <a href="{% url 'appointment_list' %}" class="add-appointment-cancel">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
