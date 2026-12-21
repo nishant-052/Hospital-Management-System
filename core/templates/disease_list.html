@@ -4,7 +4,7 @@
 <html>
 <head>
     <title>Disease List</title>
-    <link rel="stylesheet" href="{% static 'css/disease.css' %}">
+    <link rel="stylesheet" href="{% static 'css/disease.css' %}?v=2">
 </head>
 <body class="disease-list-page">
 
@@ -30,7 +30,9 @@
                         <tr>
                             <th>#</th>
                             <th>Disease Name</th>
+                            <th>Symptoms</th>
                             <th>Description</th>
+                            <th>Treatment</th>
                             <th>Action</th>
                         </tr>
                     </thead>
@@ -40,16 +42,22 @@
                         <tr>
                             <td>{{ forloop.counter }}</td>
                             <td>{{ disease.name }}</td>
+                            <td>{{ disease.symptoms }}</td>
                             <td>{{ disease.description }}</td>
-                            <td>
-                                <a href="{% url 'edit_disease' disease.id %}" class="disease-edit-btn">Edit</a>
+                            <td>{{ disease.treatment }}</td>
 
-                                <a href="{% url 'delete_disease' disease.id %}" class="disease-delete-btn">Delete</a>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="{% url 'edit_disease' disease.id %}" class="disease-edit-btn">Edit</a>
+
+                                    <a href="{% url 'delete_disease' disease.id %}" class="disease-delete-btn">Delete</a>
+                                </div>
                             </td>
                         </tr>
+
                         {% empty %}
                         <tr>
-                            <td colspan="4" class="disease-empty">
+                            <td colspan="6" class="disease-empty">
                                 No diseases found.
                             </td>
                         </tr>

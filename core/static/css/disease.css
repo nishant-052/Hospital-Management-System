@@ -531,3 +531,16 @@
         flex-direction: column;
     }
 }
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.action-buttons a {
+    display: inline-block;
+    margin: 0;
+}
